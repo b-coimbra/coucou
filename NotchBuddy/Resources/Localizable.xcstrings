@@ -113117,6 +113117,300 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Grok Bot 发来新消息" } },
         "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "Grok Bot 傳來新訊息" } }
       }
+    },
+    "qol.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الحبّات" } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "পিল" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Pillen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pills" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Píldoras" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Pilules" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "गोलियाँ" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Pil" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ピル" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "알약" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pílulas" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Таблетки" } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "พิลล์" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Haplar" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "胶囊" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "膠囊" } }
+      }
+    },
+    "qol.preview.toggle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "معاينة بطاقة الحبّة عند تمرير المؤشر عليها" } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "পয়েন্টার রাখলে পিলের কার্ডের প্রিভিউ দেখাও" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Karte einer Pille beim Darüberfahren zeigen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Preview a pill’s card on hover" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Previsualizar la tarjeta de una píldora al pasar el cursor" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aperçu de la carte d’une pilule au survol" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "पॉइंटर रखने पर गोली का कार्ड झलक में दिखाएँ" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Pratinjau kartu pil saat kursor diarahkan" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ポインタを合わせるとピルのカードをプレビュー" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "포인터를 올리면 알약 카드 미리 보기" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pré-visualizar o cartão de uma pílula ao passar o cursor" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Показывать карточку таблетки при наведении" } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "แสดงตัวอย่างการ์ดของพิลล์เมื่อวางตัวชี้" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Üzerine gelince hapın kartını önizle" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "悬停时预览胶囊的卡片" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "停留時預覽膠囊的卡片" } }
+      }
+    },
+    "qol.preview.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "أبقِ المؤشر على حبّة لترى بطاقتها. ابتعد فتختفي، وانقر الحبّة أو البطاقة لإبقائها." } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "কার্ড দেখতে পিলের ওপর পয়েন্টার রাখো। সরালে চলে যায়; রাখতে পিল বা কার্ডে ক্লিক করো।" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Zeiger auf einer Pille ruhen lassen, um ihre Karte zu sehen. Wegbewegen blendet sie aus; ein Klick auf Pille oder Karte behält sie." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Rest the pointer on a pill to see its card. Move away and it goes; click the pill or the card to keep it." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Deja el cursor sobre una píldora para ver su tarjeta. Al apartarlo desaparece; haz clic en la píldora o la tarjeta para quedártela." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Laisse le pointeur sur une pilule pour voir sa carte. Éloigne-le et elle disparaît ; clique sur la pilule ou la carte pour la garder." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "किसी गोली का कार्ड देखने के लिए पॉइंटर उस पर रोकें। हटाते ही कार्ड चला जाता है; रखने के लिए गोली या कार्ड पर क्लिक करें।" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Diamkan kursor di atas pil untuk melihat kartunya. Jauhkan dan kartu hilang; klik pil atau kartunya untuk mempertahankannya." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ピルにポインタを置くとカードが表示されます。離すと消えます。残すにはピルかカードをクリックします。" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "알약에 포인터를 올려 두면 카드가 보입니다. 벗어나면 사라지고, 알약이나 카드를 클릭하면 유지됩니다." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Deixe o cursor sobre uma pílula para ver o cartão. Afaste e ele some; clique na pílula ou no cartão para mantê-lo." } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Задержите указатель на таблетке, чтобы увидеть её карточку. Уведите — она исчезнет; щёлкните таблетку или карточку, чтобы оставить." } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "วางตัวชี้ค้างบนพิลล์เพื่อดูการ์ด เลื่อนออกแล้วการ์ดจะหายไป คลิกพิลล์หรือการ์ดเพื่อเก็บไว้" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kartını görmek için imleci bir hapın üzerinde tut. Uzaklaşınca kaybolur; kalması için hapa veya karta tıkla." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "将指针停在胶囊上即可查看其卡片。移开即消失；点击胶囊或卡片即可保留。" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "將指標停在膠囊上即可查看卡片。移開即消失；按一下膠囊或卡片即可保留。" } }
+      }
+    },
+    "qol.sort.toggle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الحبّات التي تحتاجك أولاً" } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "যেসব পিলের তোমাকে দরকার সেগুলো আগে" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Pillen, die dich brauchen, zuerst" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pills that need you come first" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Primero las píldoras que te necesitan" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les pilules qui ont besoin de toi d’abord" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "जिन गोलियों को आपकी ज़रूरत है वे पहले" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Pil yang membutuhkanmu ditaruh dulu" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "対応が必要なピルを先頭に" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "확인이 필요한 알약을 먼저 표시" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Pílulas que precisam de você primeiro" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Сначала таблетки, которым нужны вы" } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "แสดงพิลล์ที่ต้องการคุณก่อน" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Sana ihtiyaç duyan haplar önce gelsin" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "需要你处理的胶囊排在前面" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "需要你處理的膠囊排在前面" } }
+      }
+    },
+    "qol.sort.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "تنتقل الموافقات والأسئلة واجتماع خلال 10 دقائق والفحوصات الفاشلة والحبّات ذات النقطة إلى الصفحة الأولى. تبقى الحبّة الرئيسية في المقدمة، ولا يتحرك شيء والمؤشر على الحبّات." } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "অনুমোদন, প্রশ্ন, 10 মিনিটের মধ্যে মিটিং, ব্যর্থ চেক ও বিন্দুযুক্ত পিল প্রথম পাতায় আসে। মূল পিল সবার আগে থাকে, আর পয়েন্টার পিলের ওপর থাকলে কিছু নড়ে না।" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Freigaben, Fragen, ein Termin in unter 10 Minuten, fehlgeschlagene Checks und Pillen mit Punkt rücken auf die erste Seite. Die Haupt-Pille bleibt vorn, und nichts bewegt sich, solange der Zeiger auf den Pillen ist." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Approvals, questions, a meeting within 10 minutes, failing checks and pills with a dot move to the first page. The main pill stays first, and nothing moves while the pointer is on the pills." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Las aprobaciones, las preguntas, una reunión en menos de 10 minutos, las comprobaciones fallidas y las píldoras con punto pasan a la primera página. La píldora principal sigue la primera y nada se mueve con el cursor sobre las píldoras." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Les autorisations, les questions, une réunion dans moins de 10 minutes, les vérifications en échec et les pilules avec un point passent sur la première page. La pilule principale reste en tête, et rien ne bouge tant que le pointeur est sur les pilules." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अनुमतियाँ, सवाल, 10 मिनट के भीतर की मीटिंग, विफल जाँचें और बिंदु वाली गोलियाँ पहले पेज पर आती हैं। मुख्य गोली सबसे पहले रहती है और पॉइंटर गोलियों पर होने पर कुछ नहीं खिसकता।" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Persetujuan, pertanyaan, rapat dalam 10 menit, pemeriksaan gagal, dan pil bertitik pindah ke halaman pertama. Pil utama tetap paling depan, dan tak ada yang bergeser saat kursor berada di atas pil." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認、質問、10分以内の会議、失敗したチェック、ドットの付いたピルは最初のページに移動します。メインのピルは常に先頭で、ポインタがピル上にある間は並びは変わりません。" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "승인, 질문, 10분 이내의 회의, 실패한 검사, 점이 있는 알약은 첫 페이지로 이동합니다. 기본 알약은 항상 맨 앞이며, 포인터가 알약 위에 있는 동안에는 움직이지 않습니다." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Aprovações, perguntas, reunião em menos de 10 minutos, verificações com falha e pílulas com ponto vão para a primeira página. A pílula principal continua em primeiro, e nada se move enquanto o cursor está sobre as pílulas." } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Запросы разрешений, вопросы, встреча менее чем через 10 минут, упавшие проверки и таблетки с точкой переходят на первую страницу. Главная таблетка остаётся первой, и ничего не двигается, пока указатель на таблетках." } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "คำขออนุญาต คำถาม ประชุมภายใน 10 นาที การตรวจสอบที่ล้มเหลว และพิลล์ที่มีจุดจะย้ายไปหน้าแรก พิลล์หลักอยู่หน้าสุดเสมอ และไม่มีอะไรขยับขณะตัวชี้อยู่บนพิลล์" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Onaylar, sorular, 10 dakika içindeki toplantı, başarısız kontroller ve noktalı haplar ilk sayfaya taşınır. Ana hap hep başta kalır ve imleç hapların üzerindeyken hiçbir şey yer değiştirmez." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "待批准、提问、10 分钟内的会议、失败的检查和带圆点的胶囊会移到第一页。主胶囊始终排在最前，指针停在胶囊上时顺序不会变动。" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "待核准、提問、10 分鐘內的會議、失敗的檢查和帶圓點的膠囊會移到第一頁。主膠囊永遠排在最前，指標停在膠囊上時順序不會變動。" } }
+      }
+    },
+    "edge-light.alerts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "ألوان التنبيهات" } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "সতর্কতার রং" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Hinweisfarben" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Alert colors" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Colores de las alertas" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Couleurs des alertes" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अलर्ट के रंग" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Warna peringatan" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アラートの色" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "알림 색상" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Cores dos alertas" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Цвета оповещений" } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "สีของการแจ้งเตือน" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Uyarı renkleri" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "提醒颜色" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "提醒顏色" } }
+      }
+    },
+    "edge-light.alerts.toggle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "اختيار لون لكل تنبيه" } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "প্রতিটি সতর্কতার রং বেছে নাও" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Für jeden Hinweis eine Farbe wählen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose a color for each alert" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elegir un color para cada alerta" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisir une couleur pour chaque alerte" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "हर अलर्ट का रंग चुनें" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Pilih warna untuk tiap peringatan" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アラートごとに色を選ぶ" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "알림마다 색상 선택" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Escolher uma cor para cada alerta" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Выбрать цвет для каждого оповещения" } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "เลือกสีให้การแจ้งเตือนแต่ละรายการ" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Her uyarı için bir renk seç" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "为每种提醒选择颜色" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "為每種提醒選擇顏色" } }
+      }
+    },
+    "edge-light.alerts.hint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "عند الإيقاف تستخدم هذه التنبيهات ألوانها الافتراضية، وتبقى الألوان التي اخترتها محفوظة." } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "বন্ধ থাকলে এই সতর্কতাগুলো ডিফল্ট রং ব্যবহার করে। তোমার বেছে নেওয়া রং রাখা থাকে।" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Ausgeschaltet nutzen diese Hinweise ihre Standardfarben. Deine gewählten Farben bleiben gespeichert." } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Off, these alerts use their default colors. The colors you picked are kept." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Si está desactivado, estas alertas usan sus colores por defecto. Los que elegiste se conservan." } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Désactivé, ces alertes reprennent leurs couleurs par défaut. Les couleurs choisies sont conservées." } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "बंद होने पर ये अलर्ट डिफ़ॉल्ट रंग इस्तेमाल करते हैं। आपके चुने रंग सहेजे रहते हैं।" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Jika dimatikan, peringatan ini memakai warna bawaan. Warna pilihanmu tetap disimpan." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "オフの場合、これらのアラートはデフォルトの色になります。選んだ色は保持されます。" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "끄면 이 알림들은 기본 색상을 사용합니다. 선택한 색상은 보관됩니다." } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Desativado, esses alertas usam as cores padrão. As cores que você escolheu são mantidas." } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Если выключено, эти оповещения используют цвета по умолчанию. Выбранные цвета сохраняются." } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "เมื่อปิด การแจ้งเตือนเหล่านี้จะใช้สีเริ่มต้น สีที่คุณเลือกจะยังถูกเก็บไว้" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kapalıyken bu uyarılar varsayılan renklerini kullanır. Seçtiğin renkler saklanır." } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "关闭时，这些提醒使用默认颜色。你选择的颜色会保留。" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "關閉時，這些提醒使用預設顏色。你選擇的顏色會保留。" } }
+      }
+    },
+    "edge-light.alert.ci-passed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "نجح CI" } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "CI সফল" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "CI erfolgreich" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CI passed" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "CI superada" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "CI réussie" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "CI सफल" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "CI lolos" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "CI 成功" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "CI 통과" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "CI passou" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "CI пройден" } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "CI ผ่าน" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "CI başarılı" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "CI 通过" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "CI 通過" } }
+      }
+    },
+    "edge-light.alert.ci-failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "فشل CI" } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "CI ব্যর্থ" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "CI fehlgeschlagen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "CI failed" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "CI fallida" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "CI en échec" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "CI विफल" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "CI gagal" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "CI 失敗" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "CI 실패" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "CI falhou" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "CI не пройден" } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "CI ล้มเหลว" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "CI başarısız" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "CI 失败" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "CI 失敗" } }
+      }
+    },
+    "edge-light.alert.cursor-finished" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "أنهى وكيل Cursor" } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "Cursor এজেন্টের কাজ শেষ" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Cursor-Agent fertig" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cursor agent finished" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Agente de Cursor terminado" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Agent Cursor terminé" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "Cursor एजेंट का काम पूरा" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Agen Cursor selesai" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Cursor エージェント完了" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "Cursor 에이전트 완료" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Agente do Cursor terminou" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Агент Cursor закончил" } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "เอเจนต์ Cursor ทำงานเสร็จ" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Cursor ajanı bitirdi" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Cursor 代理已完成" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "Cursor 代理已完成" } }
+      }
+    },
+    "edge-light.alert.cursor-input" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "وكيل Cursor يحتاجك" } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "Cursor এজেন্টের তোমাকে দরকার" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Cursor-Agent braucht dich" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cursor agent needs you" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "El agente de Cursor te necesita" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "L’agent Cursor a besoin de toi" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "Cursor एजेंट को आपकी ज़रूरत है" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Agen Cursor membutuhkanmu" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Cursor エージェントが対応待ち" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "Cursor 에이전트가 대기 중" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Agente do Cursor precisa de você" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Агенту Cursor нужны вы" } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "เอเจนต์ Cursor ต้องการคุณ" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Cursor ajanı seni bekliyor" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "Cursor 代理需要你" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "Cursor 代理需要你" } }
+      }
+    },
+    "edge-light.alert.meeting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "الاجتماع التالي" } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "পরের মিটিং" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Nächster Termin" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next meeting" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Próxima reunión" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Prochaine réunion" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "अगली मीटिंग" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Rapat berikutnya" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "次の会議" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "다음 회의" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Próxima reunião" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Следующая встреча" } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "ประชุมถัดไป" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Sıradaki toplantı" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "下一场会议" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "下一場會議" } }
+      }
+    },
+    "edge-light.alerts.reset" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "استعادة الافتراضي" } },
+        "bn" : { "stringUnit" : { "state" : "translated", "value" : "ডিফল্টে ফেরাও" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Auf Standard zurücksetzen" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reset to defaults" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Restablecer valores por defecto" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rétablir les valeurs par défaut" } },
+        "hi" : { "stringUnit" : { "state" : "translated", "value" : "डिफ़ॉल्ट पर रीसेट करें" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Kembalikan ke bawaan" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "デフォルトに戻す" } },
+        "ko" : { "stringUnit" : { "state" : "translated", "value" : "기본값으로 재설정" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Restaurar padrões" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Сбросить по умолчанию" } },
+        "th" : { "stringUnit" : { "state" : "translated", "value" : "คืนค่าเริ่มต้น" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Varsayılanlara dön" } },
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "恢复默认" } },
+        "zh-Hant" : { "stringUnit" : { "state" : "translated", "value" : "回復預設值" } }
+      }
     }
   },
   "version" : "1.0"

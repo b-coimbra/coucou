@@ -15,6 +15,7 @@ struct MailCardView: View {
     @State private var openId: String? = nil
     @State private var searchOpen = false
     @FocusState private var searchFocused: Bool
+    @Environment(\.isPillPreview) private var isPreview
 
     private var openMessage: MailMessage? {
         guard let openId else { return nil }
@@ -33,7 +34,7 @@ struct MailCardView: View {
                     .transition(.opacity)
             }
         }
-        .onAppear { mail.refreshIfStale() }
+        .onAppear { if !isPreview { mail.refreshIfStale() } }
         // A mail open: the notch grows so it can be read; back to the list, it shrinks.
         .onChange(of: openId) { _, id in setReading(id != nil) }
         .onDisappear { setReading(false) }

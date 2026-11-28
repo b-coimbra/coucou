@@ -4,6 +4,12 @@
 
 - **Grok Bot notifications** *(GitHub build)* — a new message, approval or question from a bot opens the notch with the bot's name and first line while Grok Bot isn't in front; a click opens Grok Bot and answers nothing. Never over an approval, a question or a card you are using; on until turned off in Settings → Agents → Grok Bot. The message text stays in memory: it no longer goes into the pill's steps, which the phone links share
 
+Quality of life *(GitHub build)*: display only, on until turned off.
+
+- **Pill preview on hover** — the pointer resting on a pill of the open island shows its card over the left one, without choosing it; move away and it goes. Nothing in a preview can be pressed (a click on it chooses the pill, like a click on the pill), and showing it reads nothing new: no refresh, no network, nothing marked as seen. Settings → General → Pills
+- **Pills that need you come first** — approvals, questions, a meeting within 10 minutes, failing checks on your newest pull request and pills with a dot move to the first page; the main pill stays first, the others keep their order, and nothing moves while the pointer is on the pills. Settings → General → Pills
+- **Edge Light alert colours** — a colour picker and a Test button for CI passed, CI failed, a Cursor agent that finished or needs you, and the next meeting, in Settings → Edge Light, with Reset to defaults. The defaults are the colours used until now
+
 Dev flow *(GitHub build)*: display only, a click opens a web page or an app. Four new pills, on until turned off, with their switches in Settings → Integrations → Dev flow.
 
 - **Jira card of the moment** — the `POC-123` key of the active repository's branch, and its status and summary when a Jira email and API token are saved (the token stays in the Keychain). A click opens the issue. The site and the project key can be changed

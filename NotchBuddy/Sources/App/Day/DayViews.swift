@@ -23,6 +23,7 @@ private struct MeetingCardView: View {
     let task: AgentTask
     @ObservedObject private var store = DayStore.shared
     @ObservedObject private var appState = AppState.shared
+    @Environment(\.isPillPreview) private var isPreview
 
     private var onScreen: Bool {
         appState.mode == .expanded && appState.view == .overview && appState.focusId == task.id
@@ -59,7 +60,7 @@ private struct MeetingCardView: View {
             }
         }
         .onAppear {
-            MeetingWatcher.shared.refresh()
+            if !isPreview { MeetingWatcher.shared.refresh() }
             seen()
         }
         .onChange(of: onScreen) { _, _ in seen() }

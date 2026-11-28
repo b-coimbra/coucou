@@ -89,6 +89,7 @@ private func ghMessage(_ failure: GHFailure?) -> String? {
 private struct JiraCardView: View {
     let task: AgentTask
     @ObservedObject private var store = DevFlowStore.shared
+    @Environment(\.isPillPreview) private var isPreview
 
     var body: some View {
         DevFlowCard(task: task) {
@@ -108,7 +109,7 @@ private struct JiraCardView: View {
                 DevFlowNote(text: String(localized: "devflow.repo.none"))
             }
         }
-        .onAppear { RepoWatcher.shared.refreshIfStale() }
+        .onAppear { if !isPreview { RepoWatcher.shared.refreshIfStale() } }
     }
 
     private func issue(_ key: String) -> some View {
@@ -176,6 +177,7 @@ private struct MyPRsCardView: View {
     @ObservedObject private var appState = AppState.shared
     /// Rows with news shown since the card came on screen: seen once it leaves.
     @State private var shown: Set<String> = []
+    @Environment(\.isPillPreview) private var isPreview
 
     private var onScreen: Bool {
         appState.mode == .expanded && appState.view == .overview && appState.focusId == task.id
@@ -196,7 +198,7 @@ private struct MyPRsCardView: View {
             }
         }
         .onAppear {
-            PRWatcher.shared.refreshIfStale()
+            if !isPreview { PRWatcher.shared.refreshIfStale() }
             collect()
         }
         .onChange(of: onScreen) { _, now in
@@ -304,6 +306,7 @@ private struct MyPRsCardView: View {
 private struct ReviewsCardView: View {
     let task: AgentTask
     @ObservedObject private var store = DevFlowStore.shared
+    @Environment(\.isPillPreview) private var isPreview
 
     var body: some View {
         DevFlowCard(task: task, warning: store.reviewsLoaded ? ghMessage(store.ghFailure) : nil) {
@@ -320,7 +323,7 @@ private struct ReviewsCardView: View {
                 }
             }
         }
-        .onAppear { PRWatcher.shared.refreshIfStale() }
+        .onAppear { if !isPreview { PRWatcher.shared.refreshIfStale() } }
     }
 
     private func row(_ pr: PRSummary) -> some View {
@@ -364,6 +367,7 @@ private struct ReviewsCardView: View {
 private struct BranchCardView: View {
     let task: AgentTask
     @ObservedObject private var store = DevFlowStore.shared
+    @Environment(\.isPillPreview) private var isPreview
 
     var body: some View {
         DevFlowCard(task: task) {
@@ -376,7 +380,7 @@ private struct BranchCardView: View {
                                                    : String(localized: "Loading…"))
             }
         }
-        .onAppear { RepoWatcher.shared.refreshIfStale() }
+        .onAppear { if !isPreview { RepoWatcher.shared.refreshIfStale() } }
     }
 
     private func glance(_ repo: GitRepoSnapshot) -> some View {

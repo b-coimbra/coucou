@@ -84,6 +84,7 @@ struct SpotifyPill: View {
 
 struct SpotifyCardView: View {
     @ObservedObject private var controller = SpotifyController.shared
+    @Environment(\.isPillPreview) private var isPreview
 
     private let green = Color(hex: SpotifyController.green)
 
@@ -100,7 +101,7 @@ struct SpotifyCardView: View {
         .frame(maxWidth: .infinity, alignment: .topLeading)
         .padding(.top, 4)
         // Spotify doesn't announce seeks made in its own window: re-read when the card shows
-        .onAppear { controller.refresh() }
+        .onAppear { if !isPreview { controller.refresh() } }
     }
 
     // MARK: Now playing

@@ -7,6 +7,7 @@ import SwiftUI
 struct BadgeCardView: View {
     let task: AgentTask
     @ObservedObject private var store = BadgeStore.shared
+    @Environment(\.isPillPreview) private var isPreview
 
     var body: some View {
         if let app = BadgeApp(pillId: task.id) {
@@ -23,7 +24,7 @@ struct BadgeCardView: View {
                 .contentShape(Rectangle())
                 .onTapGesture { BadgeActions.open(app) }
             }
-            .onAppear { DockBadgeController.shared.refresh() }
+            .onAppear { if !isPreview { DockBadgeController.shared.refresh() } }
         }
     }
 

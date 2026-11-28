@@ -210,7 +210,7 @@ final class CursorPingController {
     private func pulse(_ ping: CursorPing) {
         // Cursor switched off in Settings → Edge Light stays off.
         guard EdgeLightSettings.shared.isEnabled(source: .cursor) else { return }
-        EdgeLightController.shared.flash(colorHex: ping.colorHex)
+        EdgeLightController.shared.flash(ping.alert)
     }
 }
 #endif

@@ -294,8 +294,9 @@ enum AgentsTests {
         for name in ["SessionStart", "UserPromptSubmit", "PreToolUse", "PostToolUse", "SubagentStop", "StopFailure"] {
             check("\(name) says nothing", d.event(name, session: "a", tool: "Shell") == nil)
         }
-        check("blue when done", CursorPing.finished.colorHex == "#3B9EFF")
-        check("amber otherwise", CursorPing.needsInput.colorHex == "#F5A524" && CursorPing.failed.colorHex == "#F5A524")
+        check("blue when done", CursorPing.finished.alert.defaultColor == "#3B9EFF")
+        check("amber otherwise", CursorPing.needsInput.alert.defaultColor == "#F5A524"
+              && CursorPing.failed.alert.defaultColor == "#F5A524")
     }
 
     static func cursorWaiting() {

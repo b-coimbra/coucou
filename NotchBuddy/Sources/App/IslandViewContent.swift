@@ -92,63 +92,9 @@ struct OverviewView: View {
 
             // Title row + ticker stacked (or integration card)
             if let agent = agent {
-                if agent.isIntegration {
-                    IntegrationCardView(task: agent, showingDetail: $showingN8nDetail, onDiffTap: { diffIdx in
-                        withAnimation(.easeIn(duration: 0.16)) { activeDiffId = diffIdx }
-                    })
-                } else {
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(spacing: 6) {
-                            Circle()
-                                .fill(Color(hex: agent.color))
-                                .frame(width: 7, height: 7)
-                            Text(agent.name)
-                                .font(.system(size: 12, weight: .semibold))
-                                .foregroundColor(Color(hex: "#F5F6F8"))
-                                .lineLimit(1)
-                                .truncationMode(.tail)
-                                .layoutPriority(1)
-                            Text({ () -> String in
-                                switch agent.source {
-                                case .claudeCode: return "Claude Code"
-                                case .agent:      return "Agent"
-                                case .n8n:        return "n8n"
-                                }
-                            }())
-                                .font(.system(size: 11))
-                                .foregroundColor(Color(hex: "#8E939C"))
-                                .lineLimit(1)
-                                .truncationMode(.tail)
-                            Spacer(minLength: 2)
-                            if agent.steps.count > 1 && agent.sessionLines.isEmpty {
-                                Text("\(min(agent.stepIndex + 1, agent.steps.count))/\(agent.steps.count)")
-                                    .font(.system(size: 11))
-                                    .foregroundColor(Color(hex: "#6B7079"))
-                                    .fixedSize()
-                            }
-                        }
-                        .padding(.top, 6)
-                        .padding(.leading, 108)
-                        .padding(.trailing, 36)
-
-                        // Several sessions share the pill: one line each, instead of the steps.
-                        Group {
-                            if agent.sessionLines.isEmpty {
-                                TickerView(task: agent, onDiffTap: { diffIdx in
-                                    withAnimation(.easeIn(duration: 0.16)) { activeDiffId = diffIdx }
-                                })
-                            } else {
-                                SessionLinesView(lines: agent.sessionLines)
-                            }
-                        }
-                            .frame(height: 44)
-                            .padding(.top, 6)
-                            .padding(.leading, 108)
-                            .padding(.trailing, 12)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .topLeading)
-                    .padding(.top, 4)
-                }
+                AgentCardContent(agent: agent, showingDetail: $showingN8nDetail, onDiffTap: { diffIdx in
+                    withAnimation(.easeIn(duration: 0.16)) { activeDiffId = diffIdx }
+                })
             }
 
             // Plan detail overlays on top of normal content (GitHub build, home view only)
@@ -209,6 +155,11 @@ struct OverviewView: View {
                 .padding(.trailing, 10)
                 .frame(maxWidth: .infinity, alignment: .trailing)
             }
+
+            // The pointer resting on a pill: that pill's card, over this one.
+            #if !APPSTORE
+            PillPreviewOverlay(state: state)
+            #endif
         }
     }
 
@@ -256,12 +207,17 @@ struct OverviewView: View {
             activeDiffId = nil
             #if !APPSTORE
             withAnimation(.easeIn(duration: 0.16)) { state.showingPlanDetail = false }
+            PillPreviewController.shared.click()
             #endif
             if new == "integration_github" { GithubPoller.shared.refreshIfStale() }
         }
         #if !APPSTORE
         .onChange(of: state.view) { _, v in
-            if v != .overview { state.showingPlanDetail = false; activeDiffId = nil }
+            if v != .overview {
+                state.showingPlanDetail = false; activeDiffId = nil
+                PillPreviewController.shared.close()
+                PillSortController.shared.release()
+            }
         }
         #endif
         .onChange(of: state.mode) { _, m in
@@ -404,6 +360,72 @@ struct OverviewView: View {
                 TerminalTarget.activate(sessionBundleId: task.sessionBundleId)
                 #endif
             }
+        }
+    }
+}
+
+// MARK: - A pill's card
+
+/// What the left card shows for a pill: its integration card, else the title row and the
+/// steps of its session. Also the hover preview's content.
+struct AgentCardContent: View {
+    let agent: AgentTask
+    @Binding var showingDetail: Bool
+    let onDiffTap: (Int) -> Void
+
+    var body: some View {
+        if agent.isIntegration {
+            IntegrationCardView(task: agent, showingDetail: $showingDetail, onDiffTap: onDiffTap)
+        } else {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: 6) {
+                    Circle()
+                        .fill(Color(hex: agent.color))
+                        .frame(width: 7, height: 7)
+                    Text(agent.name)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(Color(hex: "#F5F6F8"))
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                        .layoutPriority(1)
+                    Text({ () -> String in
+                        switch agent.source {
+                        case .claudeCode: return "Claude Code"
+                        case .agent:      return "Agent"
+                        case .n8n:        return "n8n"
+                        }
+                    }())
+                        .font(.system(size: 11))
+                        .foregroundColor(Color(hex: "#8E939C"))
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                    Spacer(minLength: 2)
+                    if agent.steps.count > 1 && agent.sessionLines.isEmpty {
+                        Text("\(min(agent.stepIndex + 1, agent.steps.count))/\(agent.steps.count)")
+                            .font(.system(size: 11))
+                            .foregroundColor(Color(hex: "#6B7079"))
+                            .fixedSize()
+                    }
+                }
+                .padding(.top, 6)
+                .padding(.leading, 108)
+                .padding(.trailing, 36)
+
+                // Several sessions share the pill: one line each, instead of the steps.
+                Group {
+                    if agent.sessionLines.isEmpty {
+                        TickerView(task: agent, onDiffTap: onDiffTap)
+                    } else {
+                        SessionLinesView(lines: agent.sessionLines)
+                    }
+                }
+                    .frame(height: 44)
+                    .padding(.top, 6)
+                    .padding(.leading, 108)
+                    .padding(.trailing, 12)
+            }
+            .frame(maxWidth: .infinity, alignment: .topLeading)
+            .padding(.top, 4)
         }
     }
 }
@@ -4389,7 +4411,9 @@ struct AgentPillsView: View {
                 ForEach(slots, id: \.id) { slot in
                     switch slot {
                     case .pill(let id):
-                        if let task = state.tasks.first(where: { $0.id == id }) { pill(task) }
+                        if let task = state.tasks.first(where: { $0.id == id }) {
+                            pill(task).pillPreviewSource(task.id)
+                        }
                     case .waiting(let ids):
                         WaitingStackPill(count: ids.count) { select(ids[0]) }
                     }
@@ -4420,15 +4444,27 @@ struct AgentPillsView: View {
                 .padding(.bottom, 2)
             }
         }
+        #if !APPSTORE
+        // Nothing moves while the pointer is on the list (PillSortController).
+        .contentShape(Rectangle())
+        .onHover { PillSortController.shared.hold($0) }
+        .onDisappear { PillSortController.shared.release() }
+        #endif
     }
 
     private func show(page: Int) {
+        #if !APPSTORE
+        PillPreviewController.shared.click()
+        #endif
         withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { state.pillPage = page }
         SoundEngine.shared.play("blip")
     }
 
     /// A pill picked in the list.
     private func select(_ id: String) {
+        #if !APPSTORE
+        PillPreviewController.shared.click()
+        #endif
         swapping = true
         state.setFocus(id)
         SoundEngine.shared.play("blip")

@@ -7,6 +7,7 @@ import AppKit
 /// Balances are fetched with read-only API keys or public wallet addresses.
 struct PortfolioCardView: View {
     @ObservedObject private var portfolio = PortfolioController.shared
+    @Environment(\.isPillPreview) private var isPreview
 
     private var accent: Color {
         Color(hex: PillCatalog.definition(for: PortfolioController.pillId)?.color ?? "#FFD700")
@@ -67,7 +68,7 @@ struct PortfolioCardView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(.top, 4)
-        .onAppear { portfolio.refreshIfStale() }
+        .onAppear { if !isPreview { portfolio.refreshIfStale() } }
     }
 }
 

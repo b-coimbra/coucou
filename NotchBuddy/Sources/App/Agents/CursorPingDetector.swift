@@ -12,8 +12,8 @@ enum CursorPing: Equatable, Sendable {
     case failed
     case needsInput
 
-    /// Blue when done, amber when it is your turn.
-    var colorHex: String { self == .finished ? "#3B9EFF" : "#F5A524" }
+    /// Blue when done, amber when it is your turn (unless other colours were picked).
+    var alert: EdgeLightAlert { self == .finished ? .cursorFinished : .cursorNeedsInput }
 }
 
 /// Tells the changes worth a light from the events that merely repeat them.

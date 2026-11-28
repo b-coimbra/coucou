@@ -206,6 +206,9 @@ jobs:
       - name: Glance tests (notch items, priorities, Do not disturb, Dock badge labels)
         run: bash scripts/test-glance.sh
 
+      - name: Quality of life tests (attention-first pill order, pages, Edge Light colours)
+        run: bash scripts/test-qol.sh
+
       - name: Build
         run: |
           set -o pipefail

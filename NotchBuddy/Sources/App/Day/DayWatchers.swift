@@ -106,13 +106,15 @@ final class MeetingWatcher {
         if !pulse.due(events, now: now).isEmpty {
             store.setIfChanged(\.meetingUnseen, true)
             // Soft: one lap. Silent with Edge Light off or on Do not disturb.
-            EdgeLightController.shared.flash(colorHex: PillCatalog.definition(for: DayPills.meeting)?.color ?? "#60A5FA")
+            EdgeLightController.shared.flash(.meeting)
         }
         // The dot has nothing left to say once the meeting is well under way.
         if !MeetingSchedule.isUrgent(events, now: now) { store.setIfChanged(\.meetingUnseen, false) }
         DayController.shared.syncPills()
         // The notch glance counts the minutes on this tick: it has no timer of its own.
         GlanceController.shared.refresh()
+        // So does the pill order: a meeting 10 minutes away comes first.
+        PillSortController.shared.refresh()
     }
 
     private func forget() {

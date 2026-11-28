@@ -8,6 +8,7 @@ import SwiftUI
 struct EdgeLightSettingsView: View {
     @ObservedObject private var settings = EdgeLightSettings.shared
     @State private var showOtherAgents = false
+    @AppStorage(QoLSettings.alertColorsKey) private var alertColors = true
 
     /// One row of the sources box. Claude's row covers Claude Code and Claude Desktop.
     private struct Row: Identifiable {
@@ -34,6 +35,8 @@ struct EdgeLightSettingsView: View {
             appearanceBox
                 .disabled(!settings.enabled)
             sourcesBox
+                .disabled(!settings.enabled)
+            alertsBox
                 .disabled(!settings.enabled)
         }
     }
@@ -111,6 +114,53 @@ struct EdgeLightSettingsView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
             .settingsAnchor("edgelight.sources")
+    }
+
+    // MARK: - Alert colours
+
+    private var alertsBox: some View {
+        GroupBox(String(localized: "edge-light.alerts")) {
+            VStack(alignment: .leading, spacing: 10) {
+                Toggle(String(localized: "edge-light.alerts.toggle"), isOn: $alertColors)
+                caption("edge-light.alerts.hint")
+                ForEach(EdgeLightAlert.allCases, id: \.self) { alertRow($0) }
+                    .disabled(!alertColors)
+                Divider()
+                HStack {
+                    Spacer()
+                    Button(String(localized: "edge-light.alerts.reset")) { settings.resetAlertColors() }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                }
+            }
+            .padding(6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+            .settingsAnchor("edgelight.alerts")
+    }
+
+    private func alertRow(_ alert: EdgeLightAlert) -> some View {
+        let name = Self.name(of: alert)
+        return HStack(spacing: 8) {
+            Text(verbatim: name)
+            Spacer(minLength: 8)
+            colorPicker(name, hex: settings.colorHex(for: alert)) { settings.setColorHex($0, for: alert) }
+            Button(String(localized: "edge-light.test")) {
+                EdgeLightController.shared.preview(alert: alert)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
+        }
+    }
+
+    private static func name(of alert: EdgeLightAlert) -> String {
+        switch alert {
+        case .ciPassed:         return String(localized: "edge-light.alert.ci-passed")
+        case .ciFailed:         return String(localized: "edge-light.alert.ci-failed")
+        case .cursorFinished:   return String(localized: "edge-light.alert.cursor-finished")
+        case .cursorNeedsInput: return String(localized: "edge-light.alert.cursor-input")
+        case .meeting:          return String(localized: "edge-light.alert.meeting")
+        }
     }
 
     private func sourceRow(_ row: Row) -> some View {

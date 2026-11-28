@@ -22,6 +22,7 @@ private struct UsageResetCardView: View {
     let task: AgentTask
     @ObservedObject private var store = AgentStore.shared
     @ObservedObject private var appState = AppState.shared
+    @Environment(\.isPillPreview) private var isPreview
 
     var body: some View {
         DevFlowCard(task: task) {
@@ -33,7 +34,7 @@ private struct UsageResetCardView: View {
                 DevFlowNote(text: String(localized: "Loading…"))
             }
         }
-        .onAppear { UsageResetWatcher.shared.refresh() }
+        .onAppear { if !isPreview { UsageResetWatcher.shared.refresh() } }
     }
 
     private func countdown(_ reset: UsageResetInfo) -> some View {

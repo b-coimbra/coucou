@@ -136,11 +136,20 @@ final class EdgeLightController {
         play(source)
     }
 
-    /// One short lap in a given color, for an alert that isn't a source (CI finished).
+    /// One short lap in an alert's color (CI finished, Cursor, a meeting).
     /// Same master switch and Do not disturb as the sources.
-    func flash(colorHex: String) {
+    func flash(_ alert: EdgeLightAlert) {
         guard !settings.doNotDisturb else { return }
-        playComet(color: colorHex, palette: nil, lapDuration: 1.4, laps: 1)
+        lap(alert)
+    }
+
+    /// The Test button of an alert: shown even with Do not disturb on.
+    func preview(alert: EdgeLightAlert) {
+        lap(alert)
+    }
+
+    private func lap(_ alert: EdgeLightAlert) {
+        playComet(color: settings.colorHex(for: alert), palette: nil, lapDuration: 1.4, laps: 1)
     }
 
     private func play(_ source: EdgeLightSource) {
@@ -166,91 +175,6 @@ final class EdgeLightController {
             trigger(source: .slack)
         case .mail:
             trigger(source: .mail)
-        }
-    }
-}
-
-// MARK: - Edge Light Source
-
-enum EdgeLightSource: String, CaseIterable {
-    case claudeCode
-    case cursor
-    case codex
-    case gemini
-    case antigravity
-    case copilot
-    case muse
-    case opencode
-    case amp
-    case hermes
-    case claudeDesktop
-    case grokBot
-    case slack
-    case mail
-
-    /// A product name, never translated
-    var name: String {
-        switch self {
-        case .claudeCode: return "Claude Code"
-        case .cursor: return "Cursor"
-        case .codex: return "Codex"
-        case .gemini: return "Gemini"
-        case .antigravity: return "Antigravity"
-        case .copilot: return "Copilot"
-        case .muse: return "Muse"
-        case .opencode: return "OpenCode"
-        case .amp: return "Amp"
-        case .hermes: return "Hermes"
-        case .claudeDesktop: return "Claude Desktop"
-        case .grokBot: return "Grok Bot"
-        case .slack: return "Slack"
-        case .mail: return "Mail"
-        }
-    }
-
-    var defaultColor: String {
-        switch self {
-        case .claudeCode, .claudeDesktop: return "#D97757"
-        case .cursor: return "#C0C4CC"
-        case .codex: return "#2DD4BF"
-        case .gemini: return "#8AB4F8"
-        case .antigravity: return "#E879F9"
-        case .copilot: return "#818CF8"
-        case .muse: return "#38BDF8"
-        case .opencode: return "#4ADE80"
-        case .amp: return "#F59E0B"
-        case .hermes: return "#C084FC"
-        case .grokBot: return "#10B981"
-        case .slack: return "#E01E5A"
-        case .mail: return "#2F8CFF"
-        }
-    }
-
-    /// The colors a source sweeps through, instead of a single one
-    var defaultPalette: [String]? {
-        switch self {
-        case .slack:
-            return ["#36C5F0", "#2EB67D", "#ECB22E", "#E01E5A"]
-        default:
-            return nil
-        }
-    }
-
-    var pillId: String? {
-        switch self {
-        case .claudeCode: return "integration_claude"
-        case .cursor: return "agent_cursor"
-        case .codex: return "agent_codex"
-        case .gemini: return "agent_gemini"
-        case .antigravity: return "agent_antigravity"
-        case .copilot: return "agent_copilot"
-        case .muse: return "agent_muse"
-        case .opencode: return "agent_opencode"
-        case .amp: return "agent_amp"
-        case .hermes: return "agent_hermes"
-        case .claudeDesktop: return "agent_claude-desktop"
-        case .grokBot: return "agent_grokbot"
-        default: return nil
         }
     }
 }
