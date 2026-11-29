@@ -36,9 +36,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.6.2</string>
+	<string>0.8.0</string>
 	<key>CFBundleVersion</key>
-	<string>28</string>
+	<string>30</string>
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAccessibilityUsageDescription</key>
@@ -56,6 +56,8 @@
 	<string>Coucou reads your calendar to count down to your next meeting and offer its join link.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Coucou reads your calendar to count down to your next meeting and offer its join link.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Coucou uses Bluetooth to talk to Botan, the little screen next to your Mac, when you link it in Settings.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>Coucou looks up an email address when you ask it, by voice, to prepare an email.</string>
 	<key>NSFocusStatusUsageDescription</key>
