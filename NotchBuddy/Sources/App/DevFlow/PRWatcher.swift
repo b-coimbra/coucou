@@ -124,7 +124,7 @@ final class PRWatcher {
         // One flash for what finished together; a failure wins over a success.
         if DevFlowSettings.ciAlert, !finished.isEmpty {
             let failed = finished.contains { !$0.passed }
-            EdgeLightController.shared.flash(colorHex: failed ? "#F4505E" : "#22C55E")
+            EdgeLightController.shared.flash(failed ? .ciFailed : .ciPassed)
         }
     }
 

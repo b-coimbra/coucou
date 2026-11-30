@@ -382,6 +382,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DayController.shared.start()
         DockBadgeController.shared.start()
         GlanceController.shared.apply()
+        PillSortController.shared.apply()
         #endif
         CryptoController.shared.start()
         CoucoudoroController.shared.start()

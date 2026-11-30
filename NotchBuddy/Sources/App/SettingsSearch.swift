@@ -100,6 +100,7 @@ final class SettingsSearch: ObservableObject {
             e("general.demo", .general, "demo.groupbox.title"),
             e("general.sound", .general, "Sound", ["Enable sounds", "Volume", "Open sounds folder", "Reload sounds"]),
             e("general.behavior", .general, "Behavior", ["Open on hover", "click-outside.toggle", "Close after", "Hide after", "alerts.all-pills"]),
+            e("general.pills", .general, "qol.title", ["qol.preview.toggle", "qol.sort.toggle"]),
             e("general.display", .general, "Display", ["Show Mochi on", "Screen with the notch", "Main screen (menu bar)", "Follow the mouse",
                                                      "island.position", "island.position.top-left", "island.position.top-right",
                                                      "island.position.bottom-left", "island.position.bottom-right"]),
@@ -169,6 +170,10 @@ final class SettingsSearch: ObservableObject {
             e("edgelight.sources", .edgeLight, "edge-light.sources",
               ["Grok Bot", "Claude", "Cursor", "Slack", "Mail", "edge-light.test", "edge-light.other-agents",
                "edge-light.reset-colors"]),
+            e("edgelight.alerts", .edgeLight, "edge-light.alerts",
+              ["edge-light.alerts.toggle", "edge-light.alert.ci-passed", "edge-light.alert.ci-failed",
+               "edge-light.alert.cursor-finished", "edge-light.alert.cursor-input", "edge-light.alert.meeting",
+               "edge-light.alerts.reset"]),
             // Mail
             e("mail.autosort", .mailOverview, "hub.mail.autosort", ["hub.mail.journal", "hub.mail.sent", "hub.mail.undo"]),
             e("mail.rules", .mailRules, "hub.mail.rules", ["hub.mail.field.sender", "hub.mail.field.subject", "hub.mail.do.junk"]),
@@ -181,7 +186,7 @@ final class SettingsSearch: ObservableObject {
         #if APPSTORE
         list.removeAll {
             ["general.android", "general.glance", "agents.grokbot", "agents.activity", "integrations.day",
-             "integrations.badges"].contains($0.id)
+             "integrations.badges", "general.pills", "edgelight.alerts"].contains($0.id)
         }
         #endif
         return list

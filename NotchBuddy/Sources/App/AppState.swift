@@ -23,6 +23,15 @@ final class AppState: ObservableObject {
     /// Pills left out of the island's lists for now (a reminder that isn't due, Do not disturb:
     /// DayController). Always empty in the App Store build.
     @Published var hiddenPills: Set<String> = []
+    #if !APPSTORE
+    /// The pills that want a look, with why, while they are listed first (PillSortController);
+    /// nil while that is off: the pills then keep their own order.
+    @Published var pillAttention: [String: PillAttention]? = nil
+    /// The list as it was when the pointer came onto it: nothing moves under the pointer.
+    @Published var pillOrderHold: [SessionBoard.Cell]? = nil
+    /// The pointer is on the corner island's circle of pills, which holds its own order.
+    @Published var cornerListHovered = false
+    #endif
 
     // Bot state override
     @Published var stateOverride: BotState? = nil
@@ -677,12 +686,21 @@ final class AppState: ObservableObject {
     /// waiting one (a session popped out of its client's pill, or a pill waiting itself) in the
     /// place of an idle or finished pill, and "+N" for the waiting ones left over.
     var gridSlots: [SessionBoard.Slot] {
-        SessionBoard.slots(gridCells)
+        SessionBoard.slots(gridCells, pinned: firstPill)
     }
 
     /// The same places, then a page for every 4 pills they have no room for.
     var pillPages: [[SessionBoard.Slot]] {
-        SessionBoard.pages(gridCells)
+        SessionBoard.pages(gridCells, pinned: firstPill)
+    }
+
+    /// The main pill while the pills that want a look come first: it keeps the first place.
+    private var firstPill: String? {
+        #if !APPSTORE
+        return pillAttention == nil ? nil : mainPillId
+        #else
+        return nil
+        #endif
     }
 
     /// The pills the island lists: all of them but those in `hiddenPills`. The one on the card
@@ -693,10 +711,49 @@ final class AppState: ObservableObject {
         return tasks.filter { !hiddenPills.contains($0.id) || $0.id == focus }
     }
 
-    private var gridCells: [SessionBoard.Cell] {
-        visibleTasks.filter { $0.id != focusId }.map {
+    /// `visibleTasks` in the order the island lists them: the main pill, those that want a
+    /// look, then the others, held while the pointer is on the list. Their own order while
+    /// that is off.
+    var listedCells: [SessionBoard.Cell] {
+        let cells = visibleTasks.map {
             SessionBoard.Cell(id: $0.id, state: $0.state, poppedOut: $0.id != $0.pill)
         }
+        #if !APPSTORE
+        if let pillAttention {
+            if let pillOrderHold { return PillOrder.holding(pillOrderHold, current: cells, id: \.id) }
+            return PillOrder.sorted(cells, id: \.id, main: mainPillId, attention: pillAttention)
+        }
+        #endif
+        return cells
+    }
+
+    private var gridCells: [SessionBoard.Cell] {
+        listedCells.filter { $0.id != focusId }
+    }
+
+    /// A corner island's list of pills with those that want a look first (the main pill ahead
+    /// of them), or as `held`. As it came while that is off.
+    func arrangedPills(_ pills: [AgentTask], held: [String]?) -> [AgentTask] {
+        #if !APPSTORE
+        if let pillAttention {
+            if let held {
+                let before = held.compactMap { id in pills.first { $0.id == id } }
+                return PillOrder.holding(before, current: pills, id: \.id)
+            }
+            return PillOrder.sorted(pills, id: \.id, main: mainPillId, attention: pillAttention)
+        }
+        #endif
+        return pills
+    }
+
+    /// A pill off the card wants a look and is listed first.
+    var hasPillToLookAt: Bool {
+        #if !APPSTORE
+        guard let pillAttention else { return false }
+        return visibleTasks.contains { $0.id != focusId && pillAttention[$0.id] != nil }
+        #else
+        return false
+        #endif
     }
 
     /// `pillPage`, kept within the pages there are now.
@@ -706,7 +763,12 @@ final class AppState: ObservableObject {
 
     /// Pages the list of pills to the focused one.
     func revealFocusedPill() {
-        let position = visibleTasks.firstIndex { $0.id == focusId } ?? 0
+        // Pills that want a look are on the first page: that is the one to show.
+        if hasPillToLookAt {
+            setIfChanged(\.pillPage, 0)
+            return
+        }
+        let position = listedCells.firstIndex { $0.id == focusId } ?? 0
         setIfChanged(\.pillPage, SessionBoard.page(ofPosition: position, pageCount: pillPages.count))
     }
 

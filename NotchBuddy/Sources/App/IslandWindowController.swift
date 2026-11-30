@@ -557,6 +557,10 @@ final class IslandWindowController: NSWindowController {
         if !inIsland && previouslyInIsland {
             fsm.mouseLeft()
         }
+        #if !APPSTORE
+        followPills(mouse: mouse, local: local, islandRect: islandRect,
+                    inIsland: inIsland, left: !inIsland && previouslyInIsland)
+        #endif
 
         // Bot-head hover (love emote)
         let overBot = state.mode == .expanded && state.stateOverride == nil && isBotHit(local)
@@ -586,6 +590,27 @@ final class IslandWindowController: NSWindowController {
     }
 
     #if !APPSTORE
+    // MARK: - Pill preview and order
+
+    /// What the hover preview and the pills' order need from this poll. SwiftUI's own exits
+    /// may never come once the pointer is off the island: the panel lets it through then.
+    private func followPills(mouse: NSPoint, local: CGPoint, islandRect: CGRect,
+                             inIsland: Bool, left: Bool) {
+        if left {
+            PillPreviewController.shared.pointerLeftIsland()
+            PillSortController.shared.release()
+        }
+        // After a click, a pill under the pointer counts again once the pointer moves.
+        if PillPreviewController.shared.isMuted { PillPreviewController.shared.pointerMoved(to: mouse) }
+        // In a corner, the circle of pills takes a column on the corner's side.
+        let placement = state.islandPlacement
+        let column = IslandPlacement.cornerColumn
+        let onCircle = inIsland && placement.isCorner && state.mode == .expanded
+            && state.view == .overview && state.pillAttention != nil
+            && (placement.isLeft ? local.x <= islandRect.minX + column : local.x >= islandRect.maxX - column)
+        state.setIfChanged(\.cornerListHovered, onCircle)
+    }
+
     // MARK: - Notch glance
 
     /// The glance item under `local` (panel coordinates, y up), while the glance is on screen.
@@ -695,6 +720,10 @@ final class IslandWindowController: NSWindowController {
         withAnimation(anim) { state.mode = mode }
         if mode == .expanded { SoundEngine.shared.play("open") }
         if prev == .expanded {
+            #if !APPSTORE
+            PillPreviewController.shared.close()
+            PillSortController.shared.release()
+            #endif
             state.revealFocusedPill()   // a page left by hand is not kept for next time
             SoundEngine.shared.play("close")
             if fsm.isHeldOpen?() != true { state.isPinned = false }

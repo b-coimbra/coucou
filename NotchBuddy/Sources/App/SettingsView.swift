@@ -390,6 +390,11 @@ struct SettingsView: View {
         }
             .settingsAnchor("general.behavior")
 
+        #if !APPSTORE
+        QoLSettingsSection()
+            .settingsAnchor("general.pills")
+        #endif
+
         GroupBox("Display") {
             VStack(alignment: .leading, spacing: 10) {
                 Picker("Show Mochi on", selection: $state.islandDisplay) {

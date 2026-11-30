@@ -235,8 +235,8 @@ struct SessionBoard: Sendable {
     /// place of the last idle pill, else of the last finished one, the one waiting longest
     /// first. Working and waiting pills keep theirs. When waiting pills are left over, the last
     /// place becomes "+N" for them and for the newest one that had a place: the ones waiting
-    /// longest stay in sight.
-    static func slots(_ cells: [Cell], places: Int = 4) -> [Slot] {
+    /// longest stay in sight. `pinned` names a pill that never gives its place away.
+    static func slots(_ cells: [Cell], places: Int = 4, pinned: String? = nil) -> [Slot] {
         func waits(_ c: Cell) -> Bool { c.poppedOut || c.state == .approval || c.state == .question }
         let inPlace = cells.filter { !$0.poppedOut }
         var visible = Array(inPlace.prefix(places))
@@ -247,8 +247,8 @@ struct SessionBoard: Sendable {
             if visible.count < places {
                 visible.append(c)
                 placed.append(c.id)
-            } else if let i = visible.lastIndex(where: { !waits($0) && [.idle, .sleeping].contains($0.state) })
-                        ?? visible.lastIndex(where: { !waits($0) && $0.state == .finished }) {
+            } else if let i = visible.lastIndex(where: { $0.id != pinned && !waits($0) && [.idle, .sleeping].contains($0.state) })
+                        ?? visible.lastIndex(where: { $0.id != pinned && !waits($0) && $0.state == .finished }) {
                 visible[i] = c
                 placed.append(c.id)
             } else {
@@ -266,8 +266,8 @@ struct SessionBoard: Sendable {
 
     /// The places of the open island, page by page. The first page is `slots` (waiting pills in
     /// sight, "+N" for those left over); the pills it does not show follow, in their order.
-    static func pages(_ cells: [Cell], places: Int = 4) -> [[Slot]] {
-        let first = slots(cells, places: places)
+    static func pages(_ cells: [Cell], places: Int = 4, pinned: String? = nil) -> [[Slot]] {
+        let first = slots(cells, places: places, pinned: pinned)
         guard !first.isEmpty else { return [] }
         let shown = Set(first.map(\.id))
         let rest = cells.filter { !shown.contains($0.id) }

@@ -24,6 +24,8 @@ struct CornerArcView: View {
     @State private var page = 0
     /// The one a swap just brought to the corner: the circle stays on its page.
     @State private var swappedTo: String? = nil
+    /// The circle as it was when the pointer came onto it: nothing moves under the pointer.
+    @State private var held: [String]? = nil
 
     private struct Swap: Equatable {
         let incoming: AgentTask
@@ -48,7 +50,7 @@ struct CornerArcView: View {
         let others = state.visibleTasks.filter { $0.id != focus }
         let known = order.compactMap { id in others.first { $0.id == id } }
         let rest = others.filter { t in !order.contains(t.id) }
-        return known + rest
+        return state.arrangedPills(known + rest, held: held)
     }
 
     private var shownPage: Int {
@@ -62,6 +64,11 @@ struct CornerArcView: View {
 
     /// Pages the circle to where the focused pill was, among the pills around it.
     private func reveal(_ id: String?) {
+        // Pills that want a look are on the first page: that is the one to show.
+        if state.hasPillToLookAt {
+            page = 0
+            return
+        }
         let tasks = state.visibleTasks
         let ordered = order.filter { id in tasks.contains { $0.id == id } }
         let position = ordered.firstIndex { $0 == id } ?? tasks.firstIndex { $0.id == id } ?? 0
@@ -70,6 +77,9 @@ struct CornerArcView: View {
 
     private func turn(to newPage: Int) {
         guard swap == nil, pendingTap == nil else { return }
+        #if !APPSTORE
+        PillPreviewController.shared.click()
+        #endif
         page = newPage
         SoundEngine.shared.play("blip")
     }
@@ -98,6 +108,7 @@ struct CornerArcView: View {
                 CornerMini(task: task, ring: ringOff.contains(task.id) ? 0 : 1, showBot: !leaving) {
                     start(task, at: i, current: tasks)
                 }
+                .pillPreviewSource(task.id)
                 .position(i < points.count ? points[i] : home)
             }
 
@@ -133,6 +144,12 @@ struct CornerArcView: View {
             reveal(state.focusId)
             swapPending(after: 0.42)
         }
+        #if !APPSTORE
+        .onChange(of: state.cornerListHovered, initial: true) { _, hovered in
+            held = nil
+            if hovered { held = circleTasks.map(\.id) }
+        }
+        #endif
         .onChange(of: state.cornerPendingSwap) { _, _ in swapPending(after: 0.1) }
         // A keyboard shortcut or an alert changed the focus: the circle follows it.
         .onChange(of: state.focusId) { _, new in
@@ -159,6 +176,9 @@ struct CornerArcView: View {
 
     private func start(_ task: AgentTask, at index: Int, current: [AgentTask]) {
         guard swap == nil, pendingTap == nil, let focus = state.focusTask else { return }
+        #if !APPSTORE
+        PillPreviewController.shared.click()
+        #endif
         var ids = circleTasks.map(\.id)
         if let i = ids.firstIndex(of: task.id) { ids[i] = focus.id }
         // First its circle and its name go (from the top down both sides)…
@@ -183,6 +203,8 @@ struct CornerArcView: View {
         tr.disablesAnimations = true
         withTransaction(tr) {
             order = s.order
+            // A held circle: the one leaving the corner takes the arriving one's place.
+            held = held?.map { $0 == s.incoming.id ? s.outgoing.id : $0 }
             swappedTo = s.incoming.id
             state.setFocus(s.incoming.id)
             state.cornerSwapping = false
@@ -309,6 +331,8 @@ struct CornerBubbles: View {
     @ObservedObject var state: AppState
     @State private var shown = 0
     @State private var page = 0
+    /// The tiles' order while they are out: they are only out under the pointer.
+    @State private var held: [String]? = nil
 
     static let maxShown = 4
 
@@ -332,7 +356,7 @@ struct CornerBubbles: View {
 
     var body: some View {
         let placement = state.islandPlacement
-        let others = Self.others(state)
+        let others = state.arrangedPills(Self.others(state), held: held)
         let shownPage = max(0, min(page, (others.count - 1) / Self.maxShown))
         let tasks = Array(others.dropFirst(shownPage * Self.maxShown).prefix(Self.maxShown))
         let centers = placement.bubbleCenters(count: Self.count(state))
@@ -369,6 +393,7 @@ struct CornerBubbles: View {
         }
         .frame(width: t, height: t, alignment: .topLeading)
         .onAppear {
+            held = others.map(\.id)
             for i in 0..<Self.count(state) {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.06 * Double(i)) {
                     withAnimation(.spring(response: 0.32, dampingFraction: 0.68)) { shown = max(shown, i + 1) }

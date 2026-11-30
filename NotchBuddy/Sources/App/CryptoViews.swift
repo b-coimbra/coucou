@@ -8,6 +8,7 @@ import AppKit
 /// on the exchange.
 struct CryptoCardView: View {
     @ObservedObject private var crypto = CryptoController.shared
+    @Environment(\.isPillPreview) private var isPreview
 
     private var accent: Color {
         Color(hex: PillCatalog.definition(for: CryptoController.pillId)?.color ?? "#F7931A")
@@ -84,7 +85,7 @@ struct CryptoCardView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(.top, 4)
-        .onAppear { crypto.refreshIfStale() }
+        .onAppear { if !isPreview { crypto.refreshIfStale() } }
     }
 }
 

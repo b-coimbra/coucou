@@ -186,11 +186,27 @@ final class EdgeLightSettings: ObservableObject {
     }
 
     func colorHex(for source: EdgeLightSource) -> String {
-        customColors[source.rawValue] ?? source.defaultColor
+        EdgeLightColors.hex(for: source, custom: customColors)
     }
 
     func setColorHex(_ hex: String, for source: EdgeLightSource) {
+        guard let hex = EdgeLightColors.normalized(hex) else { return }
         customColors[source.rawValue] = hex
+    }
+
+    // MARK: - Per alert
+
+    func colorHex(for alert: EdgeLightAlert) -> String {
+        EdgeLightColors.hex(for: alert, custom: customColors, enabled: QoLSettings.alertColors)
+    }
+
+    func setColorHex(_ hex: String, for alert: EdgeLightAlert) {
+        guard let hex = EdgeLightColors.normalized(hex) else { return }
+        customColors[alert.rawValue] = hex
+    }
+
+    func resetAlertColors() {
+        customColors = EdgeLightColors.resettingAlerts(customColors)
     }
 
     /// nil for a single-color source

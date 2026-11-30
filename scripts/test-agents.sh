@@ -11,5 +11,6 @@ swiftc -swift-version 6 -strict-concurrency=complete \
     "$SOURCES/ClaudeJobs.swift" \
     "$SOURCES/ClaudeJobReader.swift" \
     "$SOURCES/CursorPingDetector.swift" \
+    NotchBuddy/Sources/App/EdgeLight/EdgeLightColors.swift \
     tests/AgentsTests.swift -o "$TEST_DIR/agents-tests"
 "$TEST_DIR/agents-tests"
