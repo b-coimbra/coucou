@@ -743,6 +743,8 @@ struct IslandHeader: View {
                     .buttonStyle(.plain)
                     .onHover { gearHovered = $0 }
 
+                    KeepAwakeButton()
+
                     Button(action: { state.soundEnabled.toggle() }) {
                         Image(systemName: state.soundEnabled ? "speaker.wave.2" : "speaker.slash")
                             .font(.system(size: 14))

@@ -54,6 +54,7 @@ In **Settings → General → Pills** unless noted.
 - **Attention first**: approvals, questions, meetings within 10 minutes, failing checks on your newest pull request, and pills with a dot move to the first page. The main pill stays first.
 - **Paging instead of a 4-pill cap**: extra pills sit on pages you reach with arrows.
 - **Close on click outside** (**Settings → General**, on by default): a click outside Coucou folds the open island.
+- **Keep Mac awake** (cup in the island header, not in Settings): click to keep the Mac awake until you click again; right-click for 30 min, 1 h, 2 h, 4 h, or "Let the screen turn off" (system stays awake, screen sleeps on its timer) and "Turn the screen off now". Uses power assertions like `caffeinate`, so it ends when Coucou quits. A cup with the time left shows in the menu bar while it is on.
 
 ## Build
 
